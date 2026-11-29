@@ -179,7 +179,8 @@ const GK=[
 {g:'Articles',k:'art',t:'Comment fonctionne le système électoral américain',h:'us-election-system.html'}];
 /* Rubrique Tests : à alimenter. Format : {k:'test',t:'Titre',d:'Description',h:'adresse',from:'date ISO avec décalage'} ; « from » = date et heure d'apparition (facultatif) */
 const TE=[
-{k:'test',t:'Test Voc ETLV – TSTS3',d:'Lundi 30 novembre 2026, 10 h 00 à 10 h 40 · 30 minutes · 22 questions.',h:'https://tsts3-voc-etlv-1.cemonprive.workers.dev',from:'2026-11-30T09:50:00+01:00'}
+{k:'test',t:'Test Voc ETLV – TSTS3',d:'Lundi 30 novembre 2026, 10 h 00 à 10 h 40 · 30 minutes · 22 questions.',h:'https://tsts3-voc-etlv-1.cemonprive.workers.dev',from:'2026-11-30T09:50:00+01:00'},
+{k:'test',t:'Test Voc ETLV – TSTS5',d:'Mardi 1er décembre 2026, 11 h 00 à 11 h 40 · 35 minutes · 21 questions.',h:'https://tsts5-voc-etlv-1.cemonprive.workers.dev',from:'2026-12-01T10:50:00+01:00'}
 ];
 const TS=TE.filter(x=>!x.from||Date.now()>=Date.parse(x.from));
 const ALL=[...PH.map(x=>({...x,ct:'Phonologie'})),...VO.map(x=>({...x,ct:'Vocabulaire'})),...GK.map(x=>({...x,ct:'General Knowledge'})),...TS.map(x=>({...x,ct:'Tests'}))];
