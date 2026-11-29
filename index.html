@@ -30,9 +30,9 @@ svg{flex-shrink:0}
 .top .ib{width:44px;height:44px;border-radius:10px;border:none;background:transparent;color:#fff;display:flex;align-items:center;justify-content:center}
 .top .ib:active{background:rgba(255,255,255,.12)}
 main{padding:12px 16px calc(var(--tab) + 28px + env(safe-area-inset-bottom));max-width:1180px;width:100%;margin:0 auto}
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--navy-deep);border-top:3px solid var(--accent);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom)}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--navy-deep);border-top:3px solid var(--accent);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom)}
 .tabs a{height:var(--tab);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:rgba(255,255,255,.7);font-size:11px;font-weight:600}
-.tabs a.on{color:var(--accent)}.tabs .tbot{width:24px;height:24px;object-fit:contain;opacity:.72}.tabs a{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10.5px}
+.tabs a.on{color:var(--accent)}.tabs a{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10.5px}
 /* ── common ── */
 h1{font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.1;font-weight:700}
 .sec{margin:16px 0 8px;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
@@ -41,11 +41,17 @@ h1{font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.1;font-weight:700}
 .hello{background:linear-gradient(135deg,var(--navy) 0%,#243260 60%,var(--blue) 135%);border-radius:14px;padding:14px 16px;color:#fff;border-bottom:3px solid var(--accent)}
 .hello h1{font-size:24px}
 .hello p{color:rgba(255,255,255,.85);margin-top:8px;font-size:15px}
-.resume{display:flex;align-items:center;gap:12px;margin-top:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:10px 12px;color:#fff;min-height:44px}
-.resume:hover{color:#fff;background:rgba(255,255,255,.16)}
-.resume small{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
-.resume b{font-weight:600;font-size:15px}
-.resume .g{flex:1;min-width:0}
+.acc{background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);margin-top:12px;overflow:hidden}
+.acc-h{width:100%;display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 14px;border:none;background:transparent;text-align:left;color:var(--navy)}
+.acc-h:hover{background:#faf8f4}
+.acc-h .ic{width:40px;height:40px;flex:none;border-radius:9px;display:flex;align-items:center;justify-content:center;background:var(--navy);color:var(--accent)}
+.acc-h b{flex:1;min-width:0;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.acc-h small{font-size:13px;color:var(--muted);font-weight:600;white-space:nowrap}
+.acc-h .chev{color:var(--muted);transition:transform .2s ease}
+.acc.open .acc-h .chev{transform:rotate(90deg)}
+.acc-b{display:none;padding:0 12px 12px}
+.acc.open .acc-b{display:block}
+@media(prefers-reduced-motion:reduce){.acc-h .chev{transition:none}}
 /* chapter list */
 .chs{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
 .ch{display:grid;grid-template-columns:72px minmax(0,1fr) auto;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:8px 12px 8px 8px;color:var(--text);box-shadow:var(--shadow);transition:.2s}
@@ -109,15 +115,14 @@ h1{font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.1;font-weight:700}
 .side .lbl{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5);margin:18px 12px 6px}
 .side .sub a{font-size:13.5px;font-weight:500;padding:7px 12px}
 .side .sub a i{font-style:normal;color:var(--accent);font-weight:700;width:16px}
-.side .bot-side{margin-top:auto;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;color:rgba(255,255,255,.85);font-weight:600;font-size:14px}.side .bot-side:hover{background:rgba(255,255,255,.07);color:#fff}.side .bot-side img{width:26px;height:26px;border-radius:6px;background:#fff;padding:2px;object-fit:contain}.side .bot-side span{color:var(--accent)}
 .side .out{font-size:13px;color:rgba(255,255,255,.7);padding:10px 12px}
 .side .out:hover{color:#fff}
 main{padding:34px 40px 40px}
 .hello{padding:34px 36px}
 .hello h1{font-size:clamp(1.6rem,5vw,2.4rem)}
 .sec{margin:26px 0 12px}
+.acc{margin-top:16px}
 .hello p{font-size:17px;max-width:640px}
-.resume{max-width:460px}
 .chs{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
 .ch{grid-template-columns:minmax(0,1fr);padding:0;overflow:hidden;align-items:stretch;gap:0}
 .ch .im{width:100%;height:140px;border-radius:0}
@@ -133,7 +138,7 @@ main{padding:34px 40px 40px}
 }
 @media(max-width:380px){.tabs a{font-size:10px}main{padding-left:12px;padding-right:12px}}
 </style>
-<script src="assets/app-nav.js"></script>
+<script src="assets/app-nav.js?v=20261129"></script>
 </head>
 <body>
 <div class="app">
@@ -163,13 +168,13 @@ leaf:'<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5
 arr:'<path d="M9 6l6 6-6 6"/>',left:'<path d="M15 18l-6-6 6-6"/>',play:'<path d="M5 12h14M13 6l6 6-6 6"/>'
 };
 const ic=(n,s=20,w=2)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${I[n]}</svg>`;
-const T={ph:'Phonologie',voc:'Vocabulaire',vid:'Vidéo',pod:'Podcast',art:'Article',test:'Test'};
+const T={ph:'Phonologie',voc:'Connecteurs logiques',gr:'Grammaire',vid:'Vidéo',pod:'Podcast',art:'Article',test:'Test'};
 const PH=[
 {k:'ph',t:"M2-Phonologie : mode d'emploi",d:"Présentation sonore du code couleur : à quoi sert chaque couleur et comment s'entraîner.",h:'M2%20-%20Phonologie%20Code%20Couleur%20-%20presentation%20ST2S.html'},
 {k:'ph',t:'M2-Phonologie code couleur',d:"Méthode du code couleur pour travailler la prononciation en autonomie.",h:'code-couleur-st2s.html'},
 {k:'ph',t:"M2-Phonologie avec retour de l’IA",d:"Sons consonnes, sons voyelles, accentuation de mot et Wrap it up : enregistre-toi, l'IA juge un point précis, corrigé audio.",h:'phonologie-ia-terminale.html'}];
 const VO=[
-{k:'voc',t:'M4-Connecteurs logiques',d:'61 connecteurs logiques, cours PDF, flashcards, QCM en contexte et phrases à compléter.',h:'connecteurs-logiques-vocabulaire-terminale.html'}];
+{k:'voc',t:'M4 – Connecteurs logiques',d:'61 connecteurs logiques, cours PDF, flashcards, QCM en contexte et phrases à compléter.',h:'connecteurs-logiques-vocabulaire-terminale.html'}];
 const GK=[
 {g:'Vidéos',k:'vid',t:'GB vs UK',h:'general-knowledge-terminale.html#gb-vs-uk'},
 {g:'Vidéos',k:'vid',t:'Reportage sur la NHS',h:'general-knowledge-terminale.html#nhs'},
@@ -177,39 +182,45 @@ const GK=[
 {g:'Podcasts',k:'pod',t:'Fifty States',h:'general-knowledge-terminale.html#fifty-states'},
 {g:'Articles',k:'art',t:'Midterms 2026: Democrats Take Control of Congress',h:'midterms-2026.html'},
 {g:'Articles',k:'art',t:'Comment fonctionne le système électoral américain',h:'us-election-system.html'}];
+/* Rubrique Grammaire : à alimenter. Format : {k:'gr',t:'Titre',d:'Description',h:'adresse'} */
+const GR=[];
 /* Rubrique Tests : à alimenter. Format : {k:'test',t:'Titre',d:'Description',h:'adresse',from:'date ISO avec décalage'} ; « from » = date et heure d'apparition (facultatif) */
 const TE=[
 {k:'test',t:'Test Voc ETLV – TSTS3',d:'Lundi 30 novembre 2026, 10 h 00 à 10 h 40 · 30 minutes · 22 questions.',h:'https://tsts3-voc-etlv-1.cemonprive.workers.dev',from:'2026-11-30T09:50:00+01:00'},
 {k:'test',t:'Test Voc ETLV – TSTS5',d:'Mardi 1er décembre 2026, 11 h 00 à 11 h 40 · 35 minutes · 21 questions.',h:'https://tsts5-voc-etlv-1.cemonprive.workers.dev',from:'2026-12-01T10:50:00+01:00'}
 ];
 const TS=TE.filter(x=>!x.from||Date.now()>=Date.parse(x.from));
-const ALL=[...PH.map(x=>({...x,ct:'Phonologie'})),...VO.map(x=>({...x,ct:'Vocabulaire'})),...GK.map(x=>({...x,ct:'General Knowledge'})),...TS.map(x=>({...x,ct:'Tests'}))];
-const TABS=[['home','Accueil','home'],['phonologie','Phonologie','pod'],['vocabulaire','Vocabulaire','voc'],['culture','Culture G','globe'],['tests','Tests','check']];
+const ALL=[...PH.map(x=>({...x,ct:'Phonologie'})),...VO.map(x=>({...x,ct:'Connecteurs logiques'})),...GK.map(x=>({...x,ct:'General Knowledge'})),...GR.map(x=>({...x,ct:'Grammaire'})),...TS.map(x=>({...x,ct:'Tests'}))];
+const TABS=[['home','Accueil','home'],['phonologie','Phonologie','pod'],['culture','Culture G','globe'],['grammaire','Grammaire','pen'],['tests','Tests','check']];
 const route=()=>(location.hash.slice(1)||'home').split('/');
-document.addEventListener('click',e=>{const a=e.target.closest('a[data-t]');if(a)try{localStorage.setItem('tst2s-last',JSON.stringify({t:a.dataset.t,h:a.getAttribute('href')}))}catch(_){}});
-const cls={ph:'sum',voc:'voc',vid:'vid',pod:'vid',art:'ess',test:'ess'},ico={ph:'pod',voc:'voc',vid:'vid',pod:'pod',art:'read',test:'check'};
+try{localStorage.removeItem('tst2s-last')}catch(_){}
+const cls={ph:'sum',voc:'voc',gr:'read',vid:'vid',pod:'vid',art:'ess',test:'ess'},ico={ph:'pod',voc:'voc',gr:'pen',vid:'vid',pod:'pod',art:'read',test:'check'};
 const row=x=>`<a class="r" href="${x.h}" data-t="${x.t.replace(/"/g,'&quot;')}"><span class="ic ${cls[x.k]}">${ic(ico[x.k],19)}</span><span><small>${T[x.k]}</small><b>${x.t}</b>${x.d?`<em class="dsc">${x.d}</em>`:''}</span><span class="ar">${ic('arr',18,2.4)}</span></a>`;
-const block=(id,title,n,items)=>`<div class="sec"><h2>${title}</h2><a href="#${id}">${n}</a></div><div class="res gridres compact">${items.map(row).join('')}</div>`;
+/* Accueil : rubriques en menus dépliants (état mémorisé pendant la session) */
+const ACC_KEY='tst2s-acc';
+const accOpen=()=>{try{return JSON.parse(sessionStorage.getItem(ACC_KEY))||[]}catch(_){return []}};
+const block=(id,title,n,i,items)=>{const o=accOpen().includes(id);return `<section class="acc${o?' open':''}" data-acc="${id}"><button class="acc-h" type="button" aria-expanded="${o}" aria-controls="acc-${id}"><span class="ic">${ic(i)}</span><b>${title}</b><small>${n}</small><span class="chev">${ic('arr',18,2.4)}</span></button><div class="acc-b" id="acc-${id}"><div class="res gridres compact">${items.map(row).join('')}</div></div></section>`};
+document.addEventListener('click',e=>{const h=e.target.closest('.acc-h');if(!h)return;const a=h.parentElement,o=a.classList.toggle('open');h.setAttribute('aria-expanded',o);const id=a.dataset.acc;let l=accOpen().filter(x=>x!==id);if(o)l.push(id);try{sessionStorage.setItem(ACC_KEY,JSON.stringify(l))}catch(_){}});
 const foot=`<footer class="foot"><img class="l" src="assets/lsa-logo.png" alt="Logo LSA"><span>Lycée Sidoine Apollinaire · Mme Huet</span><div class="visit-count" id="visitCount"></div></footer>`;
 const V={
-home(){let l=null;try{l=JSON.parse(localStorage.getItem('tst2s-last'))}catch(_){}
-return `<section class="hello"><h1>Terminale ST2S <span>Toolbox</span></h1>${l?`<a class="resume" href="${l.h}"><span class="g"><small>Reprendre</small><b>${l.t}</b></span>${ic('play',20,2.4)}</a>`:''}</section>
-${block('phonologie','M2-Phonologie','3 fiches',PH)}${block('vocabulaire','M4-Vocabulaire','1 fiche',VO)}
+home(){const f=n=>n+(n>1?' fiches':' fiche');
+return `<section class="hello"><h1>Terminale ST2S <span>Toolbox</span></h1></section>
+${block('phonologie','M2 – Phonologie',f(PH.length),'pod',PH)}${block('connecteurs','M4 – Connecteurs logiques',f(VO.length),'voc',VO)}
 <div class="sec"><h2>Aussi</h2></div><div class="tiles">
 <a class="tile" href="#culture"><span class="ic">${ic('globe')}</span><b>General Knowledge</b></a>
 <a class="tile" href="https://1cours1bot.fr" target="_blank" rel="noopener"><span class="ic bot"><img src="assets/1cours1bot-logo.png" alt=""></span><b>1cours1bot</b></a></div>`},
 phonologie(){return `<h1>M2-Phonologie</h1><p class="lead">Le code couleur des sons voyelles et l'entraînement à la prononciation avec retour de l'IA.</p><div class="res" style="margin-top:16px">${PH.map(row).join('')}</div>`},
-vocabulaire(){return `<h1>M4-Vocabulaire</h1><p class="lead">Cours PDF, flashcards, QCM en contexte et phrases à compléter.</p><div class="res" style="margin-top:16px">${VO.map(row).join('')}</div>`},
+vocabulaire(){return `<h1>M4 – Connecteurs logiques</h1><p class="lead">Cours PDF, flashcards, QCM en contexte et phrases à compléter.</p><div class="res" style="margin-top:16px">${VO.map(row).join('')}</div>`},
 culture(){const gs=[...new Set(GK.map(x=>x.g))];return `<h1>General Knowledge</h1>${gs.map(g=>`<div class="sec"><h2>${g}</h2></div><div class="res gridres">${GK.filter(x=>x.g===g).map(row).join('')}</div>`).join('')}`},
+grammaire(){return `<h1>Grammaire</h1><p class="lead">Leçons et exercices de grammaire.</p>`+(GR.length?`<div class="res" style="margin-top:16px">${GR.map(row).join('')}</div>`:`<p class="empty">Cette rubrique sera bientôt alimentée.</p>`)},
 tests(){return `<h1>Tests</h1><p class="lead">Évaluations et entraînements en ligne.</p>`+(TS.length?`<div class="res" style="margin-top:16px">${TS.map(row).join('')}</div>`:`<p class="empty">Cette rubrique sera bientôt alimentée.</p>`)},
-recherche(){return `<h1>Recherche</h1><label class="sbox" style="margin-top:16px">${ic('search')}<input id="q" type="search" placeholder="Phonologie, connecteurs, culture G…" autocomplete="off"></label><div id="out" class="res" style="margin-top:14px"></div>`}
+recherche(){return `<h1>Recherche</h1><label class="sbox" style="margin-top:16px">${ic('search')}<input id="q" type="search" placeholder="Phonologie, connecteurs, culture G, grammaire…" autocomplete="off"></label><div id="out" class="res" style="margin-top:14px"></div>`}
 };
 function chrome(cur){
-document.getElementById('tabs').innerHTML=TABS.map(([k,l,i])=>`<a href="#${k}" class="${cur===k?'on':''}">${ic(i,22)}${l}</a>`).join('')+`<a href="https://1cours1bot.fr" target="_blank" rel="noopener" aria-label="1cours1bot"><img class="tbot" src="assets/1c1b-icon.png" alt="">1c1b</a>`;
+document.getElementById('tabs').innerHTML=TABS.map(([k,l,i])=>`<a href="#${k}" class="${cur===k?'on':''}">${ic(i,22)}${l}</a>`).join('');
 document.getElementById('top').innerHTML=`<img src="assets/lsa-logo.png" alt=""><div class="tt"><b>Terminale ST2S</b><small>LSA Toolbox · Mme Huet</small></div><a class="ib" href="#recherche" aria-label="Rechercher">${ic('search',22)}</a>`;
 document.getElementById('side').innerHTML=`<div class="brand"><img src="assets/lsa-logo.png" alt=""><div><b>Terminale ST2S</b><small>LSA Toolbox · Mme Huet</small></div></div>
-<nav>${[...TABS,['recherche','Recherche','search']].map(([k,l,i])=>`<a href="#${k}" class="${cur===k?'on':''}">${ic(i,19)}${l}</a>`).join('')}</nav>
-<a class="bot-side" href="https://1cours1bot.fr" target="_blank" rel="noopener"><img src="assets/1cours1bot-logo.png" alt="">1cours1bot <span>↗</span></a>`;
+<nav>${[...TABS,['recherche','Recherche','search']].map(([k,l,i])=>`<a href="#${k}" class="${cur===k?'on':''}">${ic(i,19)}${l}</a>`).join('')}</nav>`;
 }
 function search(){const q=document.getElementById('q'),o=document.getElementById('out');const n=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 q.addEventListener('input',()=>{const v=n(q.value.trim());if(!v){o.innerHTML='';return}const r=ALL.filter(x=>n(x.t+' '+(x.d||'')+' '+x.ct+' '+T[x.k]).includes(v));
