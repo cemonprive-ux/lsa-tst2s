@@ -68,7 +68,7 @@ h1{font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.1;font-weight:700}
 .tile .ic{width:40px;height:40px;flex:none;border-radius:9px;display:flex;align-items:center;justify-content:center;background:var(--navy);color:var(--accent)}
 .tile b{font-size:15px;line-height:1.25}.tile .ic.bot{background:#fff;border:1px solid var(--border)}.tile .ic.bot img{width:28px;height:28px;object-fit:contain}
 .tile small{display:block;color:var(--muted);font-size:12.5px;font-weight:500}
-.tile.iotd{position:relative;grid-column:span 2}.tile.iotd b{display:block}.tile .ic.iotd-ic{background:linear-gradient(135deg,#5E5CE6,#BF5AF2 60%,#FF6482);font-size:24px}
+.tile.iotd{position:relative;grid-column:span 2}.tile.iotd b{display:block}.tile .ic.iotd-ic{background:#fff;border:1px solid var(--border)}.tile .ic.iotd-ic img{width:30px;height:30px;object-fit:contain}
 .tile .iotd-st{display:inline-flex;align-items:center;gap:5px;margin-top:3px;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap;background:rgba(42,122,75,.12);color:var(--green)}
 .tile .iotd-st i{width:6px;height:6px;border-radius:50%;background:currentColor;animation:iotdP 1.6s ease-in-out infinite}
 .tile.iotd:not(.done)::after{content:"";position:absolute;top:7px;right:7px;width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 0 2px var(--surface)}
@@ -209,7 +209,7 @@ const block=(id,title,n,i,items)=>{const o=accOpen().includes(id);return `<secti
 document.addEventListener('click',e=>{const h=e.target.closest('.acc-h');if(!h)return;const a=h.parentElement,o=a.classList.toggle('open');h.setAttribute('aria-expanded',o);const id=a.dataset.acc;let l=accOpen().filter(x=>x!==id);if(o)l.push(id);try{sessionStorage.setItem(ACC_KEY,JSON.stringify(l))}catch(_){}});
 /* Idiom of the day : statut du jour lu dans l'état enregistré par idiom-of-the-day.html */
 const iotdDone=()=>{try{const s=JSON.parse(localStorage.getItem('edj-v3'))||{},d=new Date(),k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');return s.last===k}catch(_){return false}};
-const iotdTile=()=>{const d=iotdDone();return `<a class="tile iotd${d?' done':''}" href="idiom-of-the-day.html" aria-label="Idiom of the day : ${d?'déjà découvert aujourd’hui':'disponible'}"><span class="ic iotd-ic" aria-hidden="true">🤯</span><span><b>Idiom of the day</b><small class="iotd-st"><i></i>${d?'✓ Revient demain':'Disponible'}</small></span></a>`};
+const iotdTile=()=>{const d=iotdDone();return `<a class="tile iotd${d?' done':''}" href="idiom-of-the-day.html" aria-label="Idiom of the day : ${d?'déjà découvert aujourd’hui':'disponible'}"><span class="ic iotd-ic" aria-hidden="true"><img src="assets/idiom-icon.png" alt=""></span><span><b>Idiom of the day</b><small class="iotd-st"><i></i>${d?'✓ Revient demain':'Disponible'}</small></span></a>`};
 const foot=`<footer class="foot"><img class="l" src="assets/lsa-logo.png" alt="Logo LSA"><span>Lycée Sidoine Apollinaire · Mme Huet</span><div class="visit-count" id="visitCount"></div></footer>`;
 const V={
 home(){const f=n=>n+(n>1?' fiches':' fiche');
