@@ -68,6 +68,12 @@ h1{font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.1;font-weight:700}
 .tile .ic{width:40px;height:40px;flex:none;border-radius:9px;display:flex;align-items:center;justify-content:center;background:var(--navy);color:var(--accent)}
 .tile b{font-size:15px;line-height:1.25}.tile .ic.bot{background:#fff;border:1px solid var(--border)}.tile .ic.bot img{width:28px;height:28px;object-fit:contain}
 .tile small{display:block;color:var(--muted);font-size:12.5px;font-weight:500}
+.tile.iotd{position:relative;grid-column:span 2}.tile.iotd b{display:block}.tile .ic.iotd-ic{background:linear-gradient(135deg,#5E5CE6,#BF5AF2 60%,#FF6482);font-size:24px}
+.tile .iotd-st{display:inline-flex;align-items:center;gap:5px;margin-top:3px;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap;background:rgba(42,122,75,.12);color:var(--green)}
+.tile .iotd-st i{width:6px;height:6px;border-radius:50%;background:currentColor;animation:iotdP 1.6s ease-in-out infinite}
+.tile.iotd:not(.done)::after{content:"";position:absolute;top:7px;right:7px;width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 0 2px var(--surface)}
+.tile.iotd.done .iotd-st{background:rgba(111,101,85,.12);color:var(--muted)}.tile.iotd.done .iotd-st i{display:none}
+@keyframes iotdP{0%,100%{opacity:1}50%{opacity:.3}}@media (prefers-reduced-motion:reduce){.tile .iotd-st i{animation:none}}
 /* chapter view */
 .back{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px;min-height:44px;margin:-8px 0 4px}
 .cover{border-radius:14px;overflow:hidden;position:relative;min-height:210px;display:flex;align-items:flex-end;background:var(--navy) center/cover no-repeat;border-bottom:3px solid var(--accent)}
@@ -201,6 +207,9 @@ const ACC_KEY='tst2s-acc';
 const accOpen=()=>{try{return JSON.parse(sessionStorage.getItem(ACC_KEY))||[]}catch(_){return []}};
 const block=(id,title,n,i,items)=>{const o=accOpen().includes(id);return `<section class="acc${o?' open':''}" data-acc="${id}"><button class="acc-h" type="button" aria-expanded="${o}" aria-controls="acc-${id}"><span class="ic">${ic(i)}</span><b>${title}</b><small>${n}</small><span class="chev">${ic('arr',18,2.4)}</span></button><div class="acc-b" id="acc-${id}"><div class="res gridres compact">${items.map(row).join('')}</div></div></section>`};
 document.addEventListener('click',e=>{const h=e.target.closest('.acc-h');if(!h)return;const a=h.parentElement,o=a.classList.toggle('open');h.setAttribute('aria-expanded',o);const id=a.dataset.acc;let l=accOpen().filter(x=>x!==id);if(o)l.push(id);try{sessionStorage.setItem(ACC_KEY,JSON.stringify(l))}catch(_){}});
+/* Idiom of the day : statut du jour lu dans l'état enregistré par idiom-of-the-day.html */
+const iotdDone=()=>{try{const s=JSON.parse(localStorage.getItem('edj-v3'))||{},d=new Date(),k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');return s.last===k}catch(_){return false}};
+const iotdTile=()=>{const d=iotdDone();return `<a class="tile iotd${d?' done':''}" href="idiom-of-the-day.html" aria-label="Idiom of the day : ${d?'déjà découvert aujourd’hui':'disponible'}"><span class="ic iotd-ic" aria-hidden="true">🤯</span><span><b>Idiom of the day</b><small class="iotd-st"><i></i>${d?'✓ Revient demain':'Disponible'}</small></span></a>`};
 const foot=`<footer class="foot"><img class="l" src="assets/lsa-logo.png" alt="Logo LSA"><span>Lycée Sidoine Apollinaire · Mme Huet</span><div class="visit-count" id="visitCount"></div></footer>`;
 const V={
 home(){const f=n=>n+(n>1?' fiches':' fiche');
@@ -208,7 +217,8 @@ return `<section class="hello"><h1>Terminale ST2S <span>Toolbox</span></h1></sec
 ${block('phonologie','M2 – Phonologie',f(PH.length),'pod',PH)}${block('connecteurs','M4 – Connecteurs logiques',f(VO.length),'voc',VO)}
 <div class="sec"><h2>Aussi</h2></div><div class="tiles">
 <a class="tile" href="#culture"><span class="ic">${ic('globe')}</span><b>General Knowledge</b></a>
-<a class="tile" href="https://1cours1bot.fr" target="_blank" rel="noopener"><span class="ic bot"><img src="assets/1cours1bot-logo.png" alt=""></span><b>1cours1bot</b></a></div>`},
+<a class="tile" href="https://1cours1bot.fr" target="_blank" rel="noopener"><span class="ic bot"><img src="assets/1cours1bot-logo.png" alt=""></span><b>1cours1bot</b></a>
+${iotdTile()}</div>`},
 phonologie(){return `<h1>M2-Phonologie</h1><p class="lead">Le code couleur des sons voyelles et l'entraînement à la prononciation avec retour de l'IA.</p><div class="res" style="margin-top:16px">${PH.map(row).join('')}</div>`},
 vocabulaire(){return `<h1>M4 – Connecteurs logiques</h1><p class="lead">Cours PDF, flashcards, QCM en contexte et phrases à compléter.</p><div class="res" style="margin-top:16px">${VO.map(row).join('')}</div>`},
 culture(){const gs=[...new Set(GK.map(x=>x.g))];return `<h1>General Knowledge</h1>${gs.map(g=>`<div class="sec"><h2>${g}</h2></div><div class="res gridres">${GK.filter(x=>x.g===g).map(row).join('')}</div>`).join('')}`},
@@ -229,6 +239,7 @@ function render(){const [v]=route();chrome(v);
 document.getElementById('view').innerHTML=(V[v]||V.home)()+foot;window.scrollTo(0,0);if(v==='recherche')search();
 const k=(location.pathname.split('/').pop()||'index').replace('.html','');const e=document.getElementById('visitCount');if(e)e.innerHTML='<img src="https://api.visitorbadge.io/api/visitors?path=lsa-tst2s-'+encodeURIComponent(k)+'&label=Visites&countColor=%23f5b60f&labelColor=%230f1a33&style=flat-square" alt="compteur de visites">';}
 addEventListener('hashchange',render);render();
+addEventListener('pageshow',e=>{if(e.persisted)render()});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(route()[0]||'home')==='home'){const t=document.querySelector('.tile.iotd');if(t)t.outerHTML=iotdTile()}});
 (function(){const t=document.getElementById('top');const f=()=>{const y=window.scrollY||0;t.classList.toggle('sm',y>(t.classList.contains('sm')?8:24))};addEventListener('scroll',f,{passive:true});f()})();
 </script>
 </body>

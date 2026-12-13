@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f1a33"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/tst2s-favicon-32.png?v=1">
+<title>Idiom of the day</title>
+<style>
+:root{
+  --bg:#F2F2F7;--card:#fff;--label:#000;--sec:rgba(60,60,67,.6);--ter:rgba(60,60,67,.3);--sep:rgba(60,60,67,.18);
+  --blue:#007AFF;--green:#34C759;--orange:#FF9500;--red:#FF3B30;--in:#E9E9EB;--out:#0B84FE;
+  --fill:rgba(120,120,128,.12);--bar:rgba(249,249,249,.85);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#000;--card:#1C1C1E;--label:#fff;--sec:rgba(235,235,245,.6);--ter:rgba(235,235,245,.3);--sep:rgba(84,84,88,.5);
+  --blue:#0A84FF;--green:#30D158;--orange:#FF9F0A;--red:#FF453A;--in:#26252A;--fill:rgba(120,120,128,.24);--bar:rgba(22,22,24,.85)}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--label);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",Roboto,system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+.wrap{max-width:480px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(96px + env(safe-area-inset-bottom))}
+
+/* En-tête façon grand titre iOS */
+.top{margin:6px 4px 14px}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.date{font-size:13px;font-weight:600;color:var(--sec);text-transform:uppercase;letter-spacing:.03em}
+h1{font-size:32px;font-weight:800;letter-spacing:-.025em;margin:4px 0 0;line-height:1.1}
+.actions{display:flex;gap:8px;flex:none}
+.chipbtn{all:unset;background:var(--card);border-radius:999px;padding:7px 13px;font-weight:700;font-size:15px;
+  box-shadow:0 1px 3px rgba(0,0,0,.08);white-space:nowrap;cursor:pointer}
+.chipbtn:active{opacity:.7}
+.progress{display:flex;gap:6px;margin:0 4px 18px}
+.progress span{flex:1;height:4px;border-radius:2px;background:var(--fill);transition:background .4s}
+.progress span.on{background:var(--blue)}
+
+.kicker{font-size:13px;font-weight:600;color:var(--sec);text-transform:uppercase;letter-spacing:.03em;margin:0 4px 8px}
+.card{background:var(--card);border-radius:20px;padding:16px;margin-bottom:14px}
+mark,.hl{background:#FFD60A;color:#000;border-radius:6px;padding:0 4px;font-weight:700}
+
+/* Étape 1 — l'expression */
+.hero{text-align:center;padding:34px 18px 24px;border-radius:24px;margin-bottom:14px;color:#fff;
+  background:linear-gradient(135deg,#5E5CE6 0%,#BF5AF2 60%,#FF6482 100%);animation:pop .55s cubic-bezier(.2,.9,.3,1.3) both}
+.hero.courant{background:linear-gradient(135deg,#0A84FF 0%,#5E5CE6 55%,#64D2FF 100%)}
+.hero .tag{display:inline-block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;
+  background:rgba(255,255,255,.22);padding:5px 10px;border-radius:999px;margin-bottom:14px}
+.hero .ex{font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1.08}
+.hero .reg{font-size:13px;opacity:.9;margin-top:10px}
+.hero.mini{padding:24px 16px 18px;animation:none}
+.hero.mini .ex{font-size:32px}
+.say{display:flex;gap:8px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.pill{all:unset;background:rgba(255,255,255,.22);padding:9px 15px;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer}
+.pill:active{background:rgba(255,255,255,.35)}
+.pill.dark{background:var(--fill);color:var(--blue)}
+.tease{display:flex;gap:12px;align-items:center}
+.tease .e{font-size:34px}
+.tease p{margin:0;font-size:15.5px;line-height:1.45;color:var(--sec)}
+.tease b{color:var(--label)}
+
+/* Étape 2 — conversation iMessage */
+.chat-head{display:flex;flex-direction:column;align-items:center;gap:4px;padding-bottom:12px;
+  border-bottom:.5px solid var(--sep);margin-bottom:12px}
+.avatar{width:50px;height:50px;border-radius:50%;background:linear-gradient(#A5ABB6,#858994);
+  display:grid;place-items:center;font-size:27px}
+.cname{font-size:12px;color:var(--sec)}
+.msgs{display:flex;flex-direction:column;gap:4px;min-height:160px}
+.msgs.static{min-height:0}
+.b{max-width:80%;padding:8px 13px;border-radius:19px;font-size:16.5px;line-height:1.3;
+  animation:pop .3s cubic-bezier(.2,.9,.3,1.25) both;overflow-wrap:anywhere}
+.static .b{animation:none}
+.b.them{align-self:flex-start;background:var(--in);border-bottom-left-radius:6px}
+.b.me{align-self:flex-end;background:var(--out);color:#fff;border-bottom-right-radius:6px}
+.b.me + .b.them,.b.them + .b.me{margin-top:6px}
+.b.typing{display:flex;gap:4px;padding:13px 14px}
+.b.typing i{width:7px;height:7px;border-radius:50%;background:var(--sec);animation:blink 1s infinite}
+.b.typing i:nth-child(2){animation-delay:.15s}.b.typing i:nth-child(3){animation-delay:.3s}
+
+/* Étape 2 — illustration du sens */
+.scene{border-radius:24px;padding:26px 14px 22px;margin-bottom:14px;text-align:center;
+  background:linear-gradient(160deg,#64D2FF33,#BF5AF233)}
+.emos{display:flex;align-items:center;justify-content:center;gap:8px;min-height:84px}
+.emos .em{font-size:60px;line-height:1;animation:pop .45s cubic-bezier(.2,.9,.3,1.4) both}
+.emos .op{font-size:26px;font-weight:800;color:var(--sec);animation:fade .3s ease both}
+.static .em,.static .op{animation:none}
+.static .em{font-size:46px}
+.cap{font-size:19px;font-weight:600;line-height:1.4;margin-top:18px;letter-spacing:-.01em;animation:fade .5s ease both}
+.static .cap{font-size:17px;animation:none}
+
+/* Étape 3 — carte à gratter */
+.scratch{position:relative;border-radius:22px;overflow:hidden;margin-bottom:10px;background:var(--card);
+  box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.answer{padding:28px 20px;text-align:center;min-height:210px;display:flex;flex-direction:column;justify-content:center}
+.answer .lbl{margin-bottom:8px}
+.answer .mean{font-size:21px;font-weight:700;line-height:1.35;letter-spacing:-.01em}
+.answer .fam{margin-top:14px;font-size:15px;color:var(--sec)}
+.answer .fam b{color:var(--label)}
+canvas.foil{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .6s ease}
+.skip{all:unset;display:block;margin:0 auto 14px;font-size:14px;color:var(--blue);cursor:pointer;padding:6px}
+.hint{text-align:center;font-size:14px;color:var(--sec);margin:-2px 0 6px}
+
+.row{padding:11px 0;border-bottom:.5px solid var(--sep)}
+.row:first-child{padding-top:0}.row:last-child{border:0;padding-bottom:0}
+.lbl{font-size:13px;color:var(--sec);margin-bottom:3px}
+.val{font-size:16px;line-height:1.45}
+.val i{color:var(--blue);font-style:normal;font-weight:600}
+.val.big{font-size:18px;font-weight:700;line-height:1.35}
+.ctitle{font-size:17px;font-weight:700;margin-bottom:4px}
+
+.meter{height:8px;border-radius:4px;background:var(--fill);overflow:hidden;margin:10px 0 8px}
+.meter i{display:block;height:100%;width:0;border-radius:4px;background:var(--label);opacity:.82;
+  transition:width 1.3s cubic-bezier(.2,.8,.2,1)}
+
+
+.small{font-size:12px;color:var(--sec);margin-top:2px}
+
+.light{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:.5px solid var(--sep)}
+.light:last-child{border:0;padding-bottom:0}
+.dot{width:14px;height:14px;border-radius:50%;margin-top:4px;flex:none;box-shadow:0 0 0 3px var(--fill)}
+.light b{display:block;font-size:16px}
+.light span{font-size:14.5px;color:var(--sec);line-height:1.4}
+
+.btn{all:unset;box-sizing:border-box;display:block;width:100%;text-align:center;background:var(--blue);color:#fff;
+  font-weight:600;font-size:17px;padding:15px;border-radius:14px;cursor:pointer;margin-top:6px}
+.btn:active{opacity:.75}
+.btn.ghost{background:var(--card);color:var(--blue);margin-top:10px}
+.hide{display:none!important}
+
+/* Fin */
+.done{text-align:center}
+.big{font-size:64px;line-height:1;margin:6px 0 10px;animation:pop .5s cubic-bezier(.2,.9,.3,1.4) both}
+.q{font-size:20px;font-weight:700;line-height:1.3}
+.sub{font-size:15.5px;color:var(--sec);line-height:1.45;margin:0 0 16px}
+.sub b{color:var(--label)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stats>div{background:var(--fill);border-radius:14px;padding:12px 4px}
+.stats .n{font-size:22px;font-weight:800}
+.stats .l{font-size:12px;color:var(--sec);margin-top:2px}
+.nextp{margin-top:14px;text-align:left}
+.nextp .l{font-size:13.5px;color:var(--sec)}
+
+/* Carnet — feuille iOS */
+.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,0);z-index:80;transition:background .3s}
+.sheet-bg.open{background:rgba(0,0,0,.35)}
+.sheet{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:480px;height:calc(100% - 44px - env(safe-area-inset-top));
+  background:var(--bg);border-radius:14px 14px 0 0;display:flex;flex-direction:column;overflow:hidden;
+  transform:translateY(100%);transition:transform .38s cubic-bezier(.2,.9,.25,1)}
+.sheet-bg.open .sheet{transform:none}
+.grab{width:36px;height:5px;border-radius:3px;background:var(--ter);margin:6px auto 0}
+.nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:8px 12px 10px;
+  background:var(--bar);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:.5px solid var(--sep)}
+.nav .t{font-size:17px;font-weight:600;text-align:center;max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav button{all:unset;color:var(--blue);font-size:17px;cursor:pointer;padding:4px}
+.nav .r{justify-self:end;font-weight:600}
+.sbody{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 16px calc(30px + env(safe-area-inset-bottom))}
+.search{position:relative;margin-bottom:14px}
+.search input{all:unset;box-sizing:border-box;width:100%;background:var(--fill);border-radius:10px;padding:9px 12px 9px 34px;font-size:17px;color:var(--label)}
+.search input::placeholder{color:var(--sec)}
+.search span{position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:14px;opacity:.6}
+.count{font-size:13px;color:var(--sec);text-transform:uppercase;letter-spacing:.03em;margin:0 4px 8px}
+.list{background:var(--card);border-radius:14px;overflow:hidden}
+.li{display:flex;align-items:center;gap:12px;padding:11px 14px 11px 16px;cursor:pointer;position:relative}
+.li:not(:last-child)::after{content:"";position:absolute;left:16px;right:0;bottom:0;border-bottom:.5px solid var(--sep)}
+.li:active{background:var(--fill)}
+.li .tx{flex:1;min-width:0}
+.li .e{font-size:17px;font-weight:600}
+.li .m{font-size:14px;color:var(--sec);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.li .d{font-size:14px;color:var(--sec);white-space:nowrap}
+.li .ch{color:var(--ter);font-size:20px;font-weight:600}
+.badge{display:inline-block;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;
+  padding:2px 6px;border-radius:5px;margin-left:6px;vertical-align:2px;background:var(--fill);color:var(--sec)}
+.emptyc{text-align:center;padding:50px 20px;color:var(--sec);font-size:15px;line-height:1.5}
+.emptyc div{font-size:48px;margin-bottom:10px}
+
+footer{text-align:center;font-size:12px;color:var(--sec);margin-top:26px}
+
+/* Barre d'aperçu enseignant */
+.preview{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));
+  background:rgba(28,28,30,.82);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);
+  color:#fff;border-radius:999px;padding:6px;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;
+  z-index:50;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.preview button{all:unset;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;
+  background:rgba(255,255,255,.16);cursor:pointer;font-size:17px}
+.preview span{padding:0 6px;white-space:nowrap}
+
+/* Confettis */
+.cf{position:fixed;top:-16px;width:8px;height:14px;border-radius:2px;z-index:100;pointer-events:none;
+  animation:fall var(--d) cubic-bezier(.25,.6,.5,1) var(--w) forwards}
+
+.fade{animation:fade .45s ease both}
+.lsa-app .sbody{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.lsa-app .preview{bottom:calc(84px + env(safe-area-inset-bottom))}
+@keyframes pop{from{opacity:0;transform:scale(.8) translateY(6px)}to{opacity:1;transform:none}}
+@keyframes blink{0%,80%,100%{opacity:.3}40%{opacity:1}}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes fall{to{transform:translate(var(--x),110vh) rotate(var(--r))}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="topline">
+      <div class="date" id="date"></div>
+      <div class="actions">
+        <button class="chipbtn" id="nb" aria-label="Mon carnet">📒 <span id="nbc">0</span></button>
+        <div class="chipbtn" id="streak" style="cursor:default">🔥 0</div>
+      </div>
+    </div>
+    <h1>Idiom of the day</h1>
+  </header>
+  <div class="progress" id="progress"><span></span><span></span><span></span></div>
+  <main id="app"></main>
+  <footer>Powered by Maxens Blanchet</footer>
+</div>
+<div class="preview hide" id="preview">
+  <button id="pv-prev" aria-label="Expression précédente">‹</button>
+  <span id="pv-l"></span>
+  <button id="pv-next" aria-label="Expression suivante">›</button>
+  <button id="pv-reset" aria-label="Tout remettre à zéro">↺</button>
+</div>
+
+<script>
+/* ============================================================
+   RÉGLAGES
+   Version élèves (adresse normale) : une seule expression par jour,
+   impossible d'en découvrir une autre avant le lendemain.
+   Mode enseignant : ajouter ?prof à la fin de l'adresse
+   (ex. expression-du-jour.html?prof) pour parcourir toute la banque.
+   ============================================================ */
+const PREVIEW = new URLSearchParams(location.search).has("prof");
+const START = new Date(2026, 8, 1);   // 1er septembre 2026 : jour n°1 de la rotation
+const KEY = "edj-v3";
+
+/* ============================================================
+   BANQUE D'EXPRESSIONS
+   type   : "slang" (argot actuel) ou "courant" (langue courante du quotidien)
+   Étape 2 : SOIT une conversation ("chat"), SOIT une illustration ("illus").
+   L'expression à surligner s'écrit entre accolades : {no cap}
+   origin : origine de l'expression (facultatif)
+   ref    : référence à un film ou une série récents (facultatif)
+   ============================================================ */
+const DATA = [
+{
+  id:"nocap", type:"slang", expr:"no cap", lang:"en-US", region:"🇺🇸 Née aux États-Unis · comprise partout",
+  contact:"Leo", avatar:"🦊",
+  chat:[{t:"did u finish the English homework?"},{me:1,t:"yep, took me 10 minutes"},{t:"no way 😳"},{me:1,t:"{no cap}, it was super easy"}],
+  fr:"Sans mentir, je te jure ! On insiste sur le fait qu’on dit la vérité.",
+  fam:"« Sans mentir », « je te jure »", std:"honestly / I’m not lying",
+  origin:"Dans l’argot afro-américain, « cap » veut dire « mensonge ». Le rap d’Atlanta l’a popularisé à la fin des années 2010… d’où l’emoji casquette 🧢 pour dire « tu mens » !"
+},
+{
+  id:"breaktheice", type:"courant", expr:"break the ice", lang:"en-GB", region:"🌍 Anglais courant · partout",
+  contact:"Jade", avatar:"🐼",
+  chat:[{t:"first day at my new club, nobody was talking 😬"},{me:1,t:"so what did u do?"},{t:"I brought cookies to {break the ice} 🍪"},{me:1,t:"smart move 😄"}],
+  fr:"Briser la glace : détendre l’atmosphère quand personne n’ose parler.",
+  fam:"« Briser la glace » : la même image qu’en français !", std:"to help people feel relaxed",
+  origin:"L’image vient des navires brise-glace qui ouvraient la route aux bateaux bloqués par les glaces. Shakespeare l’emploie déjà dans « La Mégère apprivoisée ».",
+  ref:"Dans « Ted Lasso » (2020-2023), Ted brise la glace avec sa patronne en lui apportant chaque matin une boîte de biscuits faits maison."
+},
+{
+  id:"lowkey", type:"slang", expr:"low-key", lang:"en-US", region:"🇺🇸 Née aux États-Unis · comprise partout",
+  contact:"Jade", avatar:"🐼",
+  chat:[{t:"r u coming to the school play tonight? 🎭"},{me:1,t:"yes! {low-key} excited, my cousin is in it"},{t:"haha same, see u there"}],
+  fr:"Un peu, discrètement. On avoue quelque chose… mine de rien.",
+  fam:"« En vrai… », « un peu »", std:"a little / quite / secretly",
+  origin:"À l’origine, « low-key » décrit quelque chose de discret, en sourdine. C’est devenu une façon d’avouer un truc sans en faire trop. Son contraire existe : « high-key » = clairement, à fond."
+},
+{
+  id:"pieceofcake", type:"courant", expr:"a piece of cake", lang:"en-GB", region:"🌍 Anglais courant · partout",
+  illus:{emos:["📝","=","🍰"], cap:"The quiz was {a piece of cake}: I finished in ten minutes!"},
+  fr:"C’est du gâteau ! C’est très facile.",
+  fam:"« C’est du gâteau », « fastoche »", std:"very easy",
+  origin:"Attestée aux États-Unis dans les années 1930, notamment dans un poème d’Ogden Nash : quoi de plus simple et agréable que de manger une part de gâteau ?"
+},
+{
+  id:"hitsdifferent", type:"slang", expr:"it hits different", lang:"en-US", region:"🇺🇸 Née aux États-Unis · comprise partout",
+  illus:{emos:["🥶","+","☕","=","😌"], cap:"Hot chocolate after a freezing PE class? It {hits different}."},
+  fr:"Ça a une saveur particulière : c’est encore meilleur dans ce contexte précis.",
+  fam:"« Ça a un autre goût », « ça passe trop bien »", std:"it feels especially good",
+  origin:"Issue de l’argot afro-américain, elle s’est répandue sur les réseaux vers 2019. On l’emploie pour une chanson, un plat ou un moment qui fait un effet spécial."
+},
+{
+  id:"undertheweather", type:"courant", expr:"under the weather", lang:"en-GB", region:"🇬🇧 Très britannique · comprise partout",
+  contact:"Leo", avatar:"🦊",
+  chat:[{t:"u coming to practice today?"},{me:1,t:"not today, I’m a bit {under the weather} 🤧"},{t:"oh no, get well soon!"}],
+  fr:"Pas en forme, un peu malade.",
+  fam:"« Patraque », « pas dans mon assiette »", std:"slightly ill / unwell",
+  origin:"Expression de marins : selon une explication répandue, un matelot malade descendait sous le pont, à l’abri du gros temps… littéralement « sous la météo »."
+},
+{
+  id:"lockin", type:"slang", expr:"lock in", lang:"en-US", region:"🎮 Venue du sport et du gaming · comprise partout",
+  illus:{emos:["📚","+","📵","=","🔒"], cap:"Exams in 3 days. Phone off. Time to {lock in}."},
+  fr:"Se concentrer à fond, passer en mode focus total.",
+  fam:"« Se mettre en mode focus », « se poser sérieux »", std:"to focus / to concentrate",
+  origin:"Venue du sport et du jeu vidéo, l’expression a explosé sur TikTok en 2024 avec la tendance « locking in » : on coupe son téléphone et on bosse sérieusement.",
+  ref:"Dans « Le Jeu de la dame » (The Queen’s Gambit, 2020), quand Beth Harmon se penche sur l’échiquier, plus rien n’existe autour d’elle : elle est totalement locked in."
+},
+{
+  id:"ballinyourcourt", type:"courant", expr:"the ball is in your court", lang:"en-GB", region:"🎾 Venue du tennis · anglais courant",
+  illus:{emos:["🎾","→","🤔"], cap:"I’ve said sorry twice. Now {the ball is in your court}."},
+  fr:"C’est à toi de jouer : la décision ou l’action suivante t’appartient.",
+  fam:"« La balle est dans ton camp »", std:"it’s your decision now",
+  origin:"Vient du tennis : quand la balle est de ton côté du filet, c’est à toi de la renvoyer.",
+  ref:"Dans « Challengers » (2024), le tennis sert de toile de fond à la rivalité de trois amis : à chaque échange, la balle change de camp… et le rapport de force aussi."
+},
+{
+  id:"maincharacter", type:"slang", expr:"main character energy", lang:"en-US", region:"📱 Née sur TikTok · comprise partout",
+  illus:{emos:["🕶️","+","🎧","=","🎬"], cap:"Sunglasses, music, slow walk into the canteen: pure {main character energy}."},
+  fr:"Se comporter comme le héros de son propre film : sûr de soi, avec du style.",
+  fam:"« Se prendre pour le héros du film »", std:"very confident, as if in a film",
+  origin:"Née sur TikTok en 2020 : on filme sa vie comme si on était le personnage principal d’un film. C’est le plus souvent un compliment… légèrement taquin.",
+  ref:"Dans « Mercredi » (Wednesday, 2022), Wednesday Addams traverse le lycée de Nevermore comme si la caméra ne filmait qu’elle."
+},
+{
+  id:"callitaday", type:"courant", expr:"call it a day", lang:"en-GB", region:"🌍 Anglais courant · partout",
+  contact:"Sam", avatar:"🐸",
+  chat:[{t:"we’ve been revising for 3 hours 😵"},{me:1,t:"ok let’s {call it a day}"},{t:"pizza? 🍕"}],
+  fr:"Arrêter là pour aujourd’hui : on estime en avoir fait assez.",
+  fam:"« On s’arrête là pour aujourd’hui »", std:"to stop working for today",
+  origin:"Au XIXe siècle, on disait « call it half a day » pour s’arrêter avant l’heure. La version raccourcie l’a emporté."
+},
+{
+  id:"spillthetea", type:"slang", expr:"spill the tea", lang:"en-US", region:"🇺🇸 Née aux États-Unis · comprise partout",
+  contact:"Jade", avatar:"🐼",
+  chat:[{t:"guess what happened on the school trip 👀"},{me:1,t:"omg {spill the tea} ☕"},{t:"ok so…"}],
+  fr:"Raconte les potins ! Dis-moi tout.",
+  fam:"« Balance ! », « raconte tout »", std:"tell me everything / tell me what happened",
+  origin:"« Tea » viendrait de la lettre T, pour « truth » (la vérité), dans la culture drag afro-américaine.",
+  ref:"Dans « La Chronique des Bridgerton » (2020-), la mystérieuse Lady Whistledown passe son temps à spill the tea sur la haute société londonienne."
+},
+{
+  id:"bluemoon", type:"courant", expr:"once in a blue moon", lang:"en-GB", region:"🌍 Anglais courant · partout",
+  illus:{emos:["🌕","→","🔵","→","😮"], cap:"My little brother tidies his room {once in a blue moon}."},
+  fr:"Très rarement, presque jamais.",
+  fam:"« Tous les 36 du mois »", std:"very rarely",
+  origin:"En astronomie, une « blue moon » est une pleine lune supplémentaire, qui survient environ tous les deux ou trois ans. La Lune n’est pas bleue… mais l’événement est rare !"
+},
+{
+  id:"sidequest", type:"slang", expr:"side quest", lang:"en-US", region:"🎮 Venue des jeux vidéo · comprise partout",
+  illus:{emos:["✏️","→","🧗","→","🤩"], cap:"We went out to buy a pen… and ended up at the climbing wall. The ultimate {side quest}!"},
+  fr:"Une activité imprévue qui te détourne du plan initial… et qui devient souvent le meilleur moment de la journée.",
+  fam:"« Une mission secondaire », « un détour imprévu »", std:"an unplanned detour",
+  origin:"Tout droit sortie des jeux vidéo de rôle (RPG), où les « side quests » sont les missions facultatives à côté de l’histoire principale."
+},
+{
+  id:"hanginthere", type:"courant", expr:"hang in there", lang:"en-US", region:"🌍 Anglais courant · partout",
+  contact:"Jade", avatar:"🐼",
+  chat:[{t:"mock exams all week… I’m so tired 😩"},{me:1,t:"{hang in there}, it’s almost Friday 💪"},{t:"thanks 🥹"}],
+  fr:"Tiens bon ! Ne lâche rien.",
+  fam:"« Accroche-toi ! », « courage ! »", std:"don’t give up / keep going",
+  origin:"Devenue culte grâce à une affiche des années 1970 : un chaton accroché à une branche, avec la légende « Hang in there, baby »."
+},
+{
+  id:"canonevent", type:"slang", expr:"canon event", lang:"en-US", region:"🎬 Venue du cinéma · comprise partout",
+  contact:"Leo", avatar:"🦊",
+  chat:[{t:"first day: missed the bus AND forgot my lunch 😩"},{me:1,t:"it’s a {canon event}, we’ve all been there"},{t:"great. very reassuring 🙃"}],
+  fr:"Une galère (ou une expérience) que tout le monde doit vivre un jour… et qui fait grandir.",
+  fam:"« Un passage obligé », « on est tous passés par là »", std:"a rite of passage",
+  origin:"Directement issue du cinéma : voir la référence ci-dessous.",
+  ref:"Dans « Spider-Man: Across the Spider-Verse » (2023), les « canon events » sont les moments incontournables que chaque Spider-Man doit vivre, quel que soit son univers."
+},
+{
+  id:"rocketscience", type:"courant", expr:"it’s not rocket science", lang:"en-US", region:"🇺🇸 Née aux États-Unis · comprise partout",
+  illus:{emos:["🚀","≠","📝"], cap:"Just read the instructions: {it’s not rocket science}!"},
+  fr:"Ce n’est pas sorcier, ce n’est pas compliqué.",
+  fam:"« C’est pas sorcier », « c’est pas la mer à boire »", std:"it’s not complicated",
+  origin:"Apparue aux États-Unis dans les années 1980, à une époque où la conquête spatiale symbolisait le summum de la complexité.",
+  ref:"Dans « Les Figures de l’ombre » (Hidden Figures, 2016), trois mathématiciennes de la NASA calculent de vraies trajectoires de fusées : là, c’est vraiment de la rocket science !"
+},
+{
+  id:"imdead", type:"slang", expr:"I’m dead", lang:"en-US", region:"🌍 Comprise partout",
+  illus:{emos:["🐱","+","🎩","=","💀"], cap:"The slideshow froze on a photo of a cat in a hat. {I’m dead}!"},
+  fr:"Je suis mort de rire ! C’est trop drôle.",
+  fam:"« Je suis mort », « mdr », « ptdr »", std:"that’s hilarious",
+  origin:"Une exagération comique, comme « mourir de rire ». On l’accompagne souvent de l’emoji crâne 💀, qui a largement remplacé 😂 en ligne."
+},
+{
+  id:"catoutofthebag", type:"courant", expr:"let the cat out of the bag", lang:"en-GB", region:"🌍 Anglais courant · partout",
+  contact:"Leo", avatar:"🦊",
+  chat:[{t:"is the surprise party for Mia still a secret?"},{me:1,t:"not anymore… Sam {let the cat out of the bag} 🙈"},{t:"nooo 😭"}],
+  fr:"Vendre la mèche : révéler un secret, souvent sans le vouloir.",
+  fam:"« Vendre la mèche »", std:"to reveal a secret",
+  origin:"Selon une explication répandue, sur les marchés d’autrefois, un vendeur malhonnête glissait un chat dans un sac à la place d’un cochon de lait. Ouvrir le sac révélait la supercherie !",
+  ref:"Dans « À couteaux tirés » (Knives Out, 2019), l’héroïne Marta ne peut pas mentir sans être malade : difficile pour elle de garder un secret bien longtemps."
+},
+{
+  id:"itsgiving", type:"slang", expr:"it’s giving", lang:"en-US", region:"🇺🇸 Née à New York · comprise partout",
+  contact:"Sam", avatar:"🐸",
+  chat:[{t:"rate my outfit for the school photo 📸"},{me:1,t:"{it’s giving} movie star ⭐"},{t:"thank u 😌"}],
+  fr:"Ça fait très… / ça a un air de… On dit à quoi quelque chose fait penser.",
+  fam:"« Ça fait très… », « ça donne… »", std:"it looks like / it reminds me of",
+  origin:"Vient de la culture « ballroom » new-yorkaise. Version complète : « it’s giving + quelque chose ». Parfois juste « it’s giving! » pour un compliment."
+},
+{
+  id:"blessing", type:"courant", expr:"a blessing in disguise", lang:"en-GB", region:"🌍 Anglais courant · partout",
+  illus:{emos:["🚌","→","🚶","→","🤝"], cap:"I missed the bus, walked to school… and met my best friend. It was {a blessing in disguise}!"},
+  fr:"Un mal pour un bien : un événement négatif qui se révèle positif.",
+  fam:"« Un mal pour un bien »", std:"something good that seemed bad at first",
+  origin:"Attestée dès le XVIIIe siècle en Angleterre, dans des textes religieux : certaines épreuves cacheraient un bienfait « déguisé »."
+},
+{
+  id:"bet", type:"slang", expr:"bet", lang:"en-US", region:"🇺🇸 Née aux États-Unis · comprise partout",
+  contact:"Leo", avatar:"🦊",
+  chat:[{t:"library at 4 to revise?"},{me:1,t:"{bet} 👍"},{t:"see u there"}],
+  fr:"Ça marche ! OK, c’est d’accord.",
+  fam:"« Ça marche », « vas-y », « grave »", std:"OK / sounds good",
+  origin:"Raccourci de « you bet! » (« et comment ! »), répandu dans l’argot afro-américain puis partout sur les réseaux. Un seul mot, et tout est dit."
+},
+{
+  id:"samepage", type:"courant", expr:"on the same page", lang:"en-US", region:"🌍 Anglais courant · partout",
+  contact:"Sam", avatar:"🐸",
+  chat:[{t:"so we present on Monday, right?"},{me:1,t:"yes, and I do the intro"},{t:"perfect, we’re {on the same page} 👍"}],
+  fr:"Être d’accord, avoir la même compréhension de ce qu’il faut faire.",
+  fam:"« Être sur la même longueur d’onde »", std:"to agree / to understand each other",
+  origin:"Une image simple : lire la même page du même livre, au même moment. Très utilisée au travail, en réunion comme en équipe."
+},
+{
+  id:"beigeflag", type:"slang", expr:"beige flag", lang:"en-US", region:"📱 Née sur TikTok · comprise partout",
+  illus:{emos:["🌵","→","🏷️","→","🤨"], cap:"My brother gives a name to every houseplant. Gerald the cactus says hi. That’s a {beige flag}."},
+  fr:"Une petite manie bizarre mais inoffensive : ni grave, ni géniale.",
+  fam:"« Une petite manie un peu étrange »", std:"a harmless quirk",
+  origin:"Née sur TikTok en 2022, entre le « red flag » 🚩 (signal d’alerte) et le « green flag » (bon signe). Le beige, c’est le juste milieu… un peu étrange."
+},
+{
+  id:"hitthebooks", type:"courant", expr:"hit the books", lang:"en-US", region:"🇺🇸 Née aux États-Unis · comprise partout",
+  illus:{emos:["📚","+","☕","+","🌙"], cap:"Big test tomorrow. Time to {hit the books}!"},
+  fr:"Se mettre à réviser sérieusement.",
+  fam:"« Se mettre à bosser », « potasser »", std:"to study hard",
+  origin:"Expression d’étudiants américains, apparue au XXe siècle : on « frappe » ses livres… en les ouvrant enfin !"
+},
+{
+  id:"slay", type:"slang", expr:"slay", lang:"en-US", region:"🇺🇸 Née à New York · comprise partout",
+  contact:"Mia", avatar:"🐨",
+  chat:[{t:"how did your presentation go?"},{me:1,t:"the whole class applauded 😳"},{t:"you {slayed} it!! 👑"}],
+  fr:"Assurer, réussir quelque chose de façon brillante.",
+  fam:"« Tout déchirer », « assurer grave »", std:"to do something brilliantly",
+  origin:"Popularisée par la culture « ballroom » new-yorkaise, avant de se répandre partout grâce aux réseaux et à la musique pop.",
+  ref:"Dans « Wicked » (2024), quand Elphaba s’envole au son de « Defying Gravity », elle slay, tout simplement."
+},
+{
+  id:"armandleg", type:"courant", expr:"cost an arm and a leg", lang:"en-US", region:"🌍 Anglais courant · partout",
+  illus:{emos:["👟","=","💪","+","🦵"], cap:"These new trainers {cost an arm and a leg}!"},
+  fr:"Coûter très cher, une fortune.",
+  fam:"« Coûter les yeux de la tête »", std:"to be very expensive",
+  origin:"Apparue aux États-Unis au milieu du XXe siècle. Son origine exacte reste discutée, mais l’image est claire : payer avec des morceaux de son corps !"
+},
+{
+  id:"ate", type:"slang", expr:"ate and left no crumbs", lang:"en-US", region:"📱 Explosion sur TikTok · comprise partout",
+  contact:"Noah", avatar:"🐯",
+  chat:[{t:"did u see Jade’s solo at the concert?"},{me:1,t:"she {ate and left no crumbs} 🎤"},{t:"literally perfect"}],
+  fr:"Elle a tout réussi, parfaitement, sans la moindre faute.",
+  fam:"« Elle a tout donné », « c’était parfait »", std:"she did it perfectly",
+  origin:"Issue de la culture afro-américaine et de la scène ballroom, l’expression a explosé sur TikTok vers 2022. Les « crumbs » (miettes) : il ne reste rien à redire !"
+},
+{
+  id:"pigsfly", type:"courant", expr:"when pigs fly", lang:"en-US", region:"🌍 Anglais courant · partout",
+  contact:"Leo", avatar:"🦊",
+  chat:[{t:"do u think Max will be on time tomorrow?"},{me:1,t:"{when pigs fly} 🐷✈️"},{t:"😂 fair"}],
+  fr:"Jamais ! Ça n’arrivera pas.",
+  fam:"« Quand les poules auront des dents »", std:"never",
+  origin:"Un vieux proverbe écossais se moquait déjà des cochons volants. Lewis Carroll reprend l’image dans « Alice au pays des merveilles » (1865)."
+},
+{
+  id:"rentfree", type:"slang", expr:"rent free", lang:"en-US", region:"🌐 Née sur internet · comprise partout",
+  illus:{emos:["🎵","→","🧠","→","🔁"], cap:"That song from the film has been living {rent free} in my head all week."},
+  fr:"Quelque chose (ou quelqu’un) qui occupe tes pensées sans arrêt, sans y être invité.",
+  fam:"« Ça me trotte dans la tête »", std:"I can’t stop thinking about it",
+  origin:"Vient de « to live rent-free in someone’s head » : occuper la tête de quelqu’un… sans payer de loyer !",
+  ref:"La chanson « I’m Just Ken » du film « Barbie » (2023) a vécu rent free dans la tête de millions de spectateurs."
+},
+{
+  id:"catsanddogs", type:"courant", expr:"it’s raining cats and dogs", lang:"en-GB", region:"🇬🇧 Née en Angleterre · comprise partout",
+  illus:{emos:["🌧️","+","🐱","+","🐶"], cap:"Take an umbrella: {it’s raining cats and dogs}!"},
+  fr:"Il pleut très fort.",
+  fam:"« Il pleut des cordes »", std:"it’s raining very heavily",
+  origin:"Attestée en Angleterre dès le XVIIe siècle. Son origine reste un mystère… même si les explications farfelues ne manquent pas !"
+},
+{
+  id:"vibecheck", type:"slang", expr:"vibe check", lang:"en-US", region:"🌐 Née sur internet · comprise partout",
+  contact:"Mia", avatar:"🐨",
+  chat:[{t:"{vibe check}: how’s everyone feeling before the exam? 😬"},{me:1,t:"nervous but ready 💪"},{t:"same 🫡"}],
+  fr:"Petit tour de l’humeur : on vérifie comment les autres se sentent.",
+  fam:"« Ça va, l’ambiance ? », « la météo des humeurs »", std:"how is everyone feeling?",
+  origin:"Née comme mème sur internet vers 2019, elle sert aujourd’hui à prendre la température d’un groupe, souvent avec humour."
+},
+{
+  id:"breakaleg", type:"courant", expr:"break a leg", lang:"en-US", region:"🎭 Venue du théâtre · comprise partout",
+  contact:"Sam", avatar:"🐸",
+  chat:[{t:"school play tonight, I’m so nervous 😰"},{me:1,t:"{break a leg}! you’ll be great 🎭"},{t:"thank u 🙏"}],
+  fr:"Bonne chance ! (surtout avant un spectacle ou une épreuve)",
+  fam:"« Bonne chance ! », « on croise les doigts »", std:"good luck!",
+  origin:"Superstition du théâtre : souhaiter « bonne chance » porterait malheur. On souhaite donc… de se casser une jambe !",
+  ref:"Dans la saison 3 de « Only Murders in the Building » (2023), le trio de héros se retrouve plongé dans la préparation d’une pièce à Broadway."
+},
+{
+  id:"goat", type:"slang", expr:"the GOAT", lang:"en-US", region:"🇺🇸 Née aux États-Unis · comprise partout",
+  illus:{emos:["🐐","=","🥇","+","♾️"], cap:"Our maths teacher explains everything so clearly. She’s {the GOAT}!"},
+  fr:"Le meilleur de tous les temps.",
+  fam:"« Le meilleur », « une légende »", std:"the best ever",
+  origin:"Acronyme de « Greatest Of All Time ». Le rappeur LL Cool J l’a popularisé avec son album « G.O.A.T. » (2000), puis le monde du sport l’a adopté. D’où l’emoji chèvre 🐐 (goat) !",
+  ref:"La série documentaire « The Last Dance » (2020) retrace la carrière de Michael Jordan, souvent présenté comme le GOAT du basket."
+},
+{
+  id:"cucumber", type:"courant", expr:"cool as a cucumber", lang:"en-GB", region:"🇬🇧 Née en Angleterre · comprise partout",
+  contact:"Noah", avatar:"🐯",
+  chat:[{t:"how was Leo before his oral exam?"},{me:1,t:"{cool as a cucumber} 🥒"},{t:"how?! I was shaking 😅"}],
+  fr:"Parfaitement calme, imperturbable.",
+  fam:"« Zen », « d’un calme olympien »", std:"very calm",
+  origin:"On la trouve dans un poème de John Gay en 1732. Le concombre reste frais même en pleine chaleur… d’où l’image !"
+},
+{
+  id:"glowup", type:"slang", expr:"glow up", lang:"en-US", region:"🇺🇸 Née aux États-Unis · comprise partout",
+  illus:{emos:["🐛","→","🦋"], cap:"Look at our school canteen after the renovation: what a {glow up}!"},
+  fr:"Une transformation spectaculaire, en mieux.",
+  fam:"« Une sacrée transformation », « un relooking »", std:"an impressive transformation",
+  origin:"Popularisée au début des années 2010 par le rappeur Chief Keef (« Gotta Glo Up One Day »), avant de devenir un hashtag culte."
+},
+{
+  id:"elephant", type:"courant", expr:"the elephant in the room", lang:"en-US", region:"🌍 Anglais courant · partout",
+  contact:"Mia", avatar:"🐨",
+  chat:[{t:"so… nobody’s going to mention we lost the match 10–0?"},{me:1,t:"ok let’s talk about {the elephant in the room} 😅"},{t:"🐘"}],
+  fr:"Un problème évident dont personne n’ose parler.",
+  fam:"« Le sujet qui fâche », « le non-dit »", std:"an obvious problem nobody mentions",
+  origin:"On rapproche souvent l’image d’une fable du Russe Ivan Krylov (1814) : un visiteur de musée remarque tout… sauf un éléphant.",
+  ref:"Dans « Encanto » (2021), toute la famille Madrigal évite de parler de l’oncle Bruno : la chanson « We Don’t Talk About Bruno » en est l’exemple parfait."
+},
+{
+  id:"itsavibe", type:"slang", expr:"it’s a vibe", lang:"en-US", region:"🌐 Popularisée en ligne · comprise partout",
+  illus:{emos:["🌅","+","🎶","+","🍦"], cap:"Sunset, music and ice cream with friends? {It’s a vibe}."},
+  fr:"L’ambiance est géniale, c’est exactement ce qu’il faut.",
+  fam:"« Trop bonne ambiance », « ça fait du bien »", std:"it has a great atmosphere",
+  origin:"« Vibe » est l’abréviation de « vibration ». Le mot existait déjà dans les années 1960 ; la formule « it’s a vibe » s’est imposée sur les réseaux à la fin des années 2010."
+},
+{
+  id:"nail", type:"courant", expr:"hit the nail on the head", lang:"en-GB", region:"🌍 Anglais courant · partout",
+  contact:"Sam", avatar:"🐸",
+  chat:[{t:"I think we lost because we didn’t practise enough"},{me:1,t:"you {hit the nail on the head} 🔨"},{t:"next time we train more"}],
+  fr:"Mettre le doigt dessus, trouver exactement la bonne explication.",
+  fam:"« Mettre le doigt dessus », « en plein dans le mille »", std:"to be exactly right",
+  origin:"Image de menuisier, attestée dès le XVIe siècle : frapper le clou pile sur la tête, du premier coup."
+},
+{
+  id:"mid", type:"slang", expr:"mid", lang:"en-US", region:"🇺🇸 Née aux États-Unis · comprise partout",
+  contact:"Leo", avatar:"🦊",
+  chat:[{t:"so, the new burger at the canteen?"},{me:1,t:"honestly… {mid} 😐"},{t:"yeah, the old one was better"}],
+  fr:"Moyen, sans plus, un peu décevant.",
+  fam:"« Bof », « mouais », « sans plus »", std:"average / nothing special",
+  origin:"Abréviation de « middle » ou « mediocre ». Le mot vient de l’argot afro-américain et s’est répandu sur les réseaux au début des années 2020."
+},
+{
+  id:"teacup", type:"courant", expr:"a storm in a teacup", lang:"en-GB", region:"🇬🇧 Très britannique · comprise partout",
+  illus:{emos:["☕","+","🌪️","=","🙄"], cap:"They argued for an hour about who ate the last biscuit. {A storm in a teacup}!"},
+  fr:"Une grosse dispute pour presque rien.",
+  fam:"« Une tempête dans un verre d’eau »", std:"a big fuss about nothing",
+  origin:"C’est la version britannique ; les Américains disent « a tempest in a teapot ». Les Français, eux, ont choisi le verre d’eau !"
+},
+{
+  id:"assignment", type:"slang", expr:"understood the assignment", lang:"en-US", region:"🌐 Née sur Twitter · comprise partout",
+  contact:"Noah", avatar:"🐯",
+  chat:[{t:"theme of the party: the 80s 🕺"},{me:1,t:"look at Sam’s outfit 😂"},{t:"he {understood the assignment} 💯"}],
+  fr:"Avoir parfaitement compris ce qu’on attendait… et l’avoir fait avec brio.",
+  fam:"« Il a tout compris », « rien à redire »", std:"he did exactly what was expected, brilliantly",
+  origin:"Littéralement « a compris le devoir » ! L’image vient de l’école ; l’expression s’est répandue sur Twitter vers 2020 pour saluer une tenue ou une performance parfaite."
+},
+{
+  id:"bush", type:"courant", expr:"beat around the bush", lang:"en-US", region:"🌍 Anglais courant · partout",
+  contact:"Jade", avatar:"🐼",
+  chat:[{t:"so… I was wondering… maybe… if…"},{me:1,t:"stop {beating around the bush} 😂 what is it?"},{t:"can I borrow your notes? 🙈"}],
+  fr:"Tourner autour du pot, ne pas aller droit au but.",
+  fam:"« Tourner autour du pot »", std:"to avoid saying something directly",
+  origin:"Vient de la chasse : les rabatteurs frappaient les buissons pour faire sortir le gibier… au lieu d’aller droit à l’essentiel."
+},
+{
+  id:"fomo", type:"slang", expr:"FOMO", lang:"en-US", region:"🇺🇸 Née aux États-Unis · comprise partout",
+  illus:{emos:["📱","+","🎉","=","😩"], cap:"Everyone is at the party and I’m stuck at home revising: major {FOMO}."},
+  fr:"La peur de rater quelque chose : une sortie, une soirée, une info.",
+  fam:"« La peur de louper un truc »", std:"fear of missing out",
+  origin:"Acronyme de « Fear Of Missing Out », popularisé en 2004 par Patrick McGinnis, alors étudiant à Harvard. Le mot est entré dans le dictionnaire d’Oxford en 2013."
+},
+{
+  id:"hang", type:"courant", expr:"get the hang of it", lang:"en-US", region:"🌍 Anglais courant · partout",
+  contact:"Sam", avatar:"🐸",
+  chat:[{t:"this new app is so confusing 😵"},{me:1,t:"give it a few days, you’ll {get the hang of it}"},{t:"hope so!"}],
+  fr:"Prendre le coup de main, finir par comprendre comment ça marche.",
+  fam:"« Prendre le coup de main », « piger le truc »", std:"to learn how to do something",
+  origin:"Attestée aux États-Unis au XIXe siècle, où « the hang of something » désigne la bonne manière de s’y prendre."
+},
+{
+  id:"salty", type:"slang", expr:"salty", lang:"en-US", region:"🇺🇸 Née aux États-Unis · comprise partout",
+  contact:"Leo", avatar:"🦊",
+  chat:[{t:"Noah is still {salty} about losing at ping-pong 🏓"},{me:1,t:"it was yesterday 😂"},{t:"I know 😂"}],
+  fr:"Vexé, amer, de mauvaise humeur… souvent pour un rien.",
+  fam:"« Vexé », « vénère »", std:"annoyed / bitter",
+  origin:"Vieil argot américain : « salty » voulait déjà dire « irritable » au XXe siècle. Le mot a connu une seconde jeunesse dans le gaming, pour désigner les mauvais perdants."
+},
+{
+  id:"overthemoon", type:"courant", expr:"over the moon", lang:"en-GB", region:"🇬🇧 Née en Angleterre · comprise partout",
+  illus:{emos:["📩","→","✅","→","🌙"], cap:"I got into the university I wanted. I’m {over the moon}!"},
+  fr:"Fou de joie, aux anges.",
+  fam:"« Aux anges », « sur un petit nuage »", std:"extremely happy",
+  origin:"On la rapproche de la comptine anglaise « Hey Diddle Diddle », où une vache saute par-dessus la Lune : un bond de pure joie !",
+  ref:"« Over the Moon » (2020) est aussi le titre d’un film d’animation Netflix : une jeune fille construit une fusée pour aller sur la Lune."
+},
+{
+  id:"ghost", type:"slang", expr:"to ghost", lang:"en-US", region:"🌐 Née avec les messageries · comprise partout",
+  contact:"Mia", avatar:"🐨",
+  chat:[{t:"did Sam answer about the group project?"},{me:1,t:"nope, he’s {ghosting} the group chat 👻"},{t:"classic Sam 🙄"}],
+  fr:"Ignorer quelqu’un, ne plus répondre à ses messages du jour au lendemain.",
+  fam:"« Faire le mort », « disparaître des radars »", std:"to stop replying",
+  origin:"Comme un fantôme, la personne disparaît sans explication. Le mot s’est imposé au milieu des années 2010 avec les messageries."
+},
+{
+  id:"devil", type:"courant", expr:"speak of the devil", lang:"en-GB", region:"🌍 Anglais courant · partout",
+  contact:"Jade", avatar:"🐼",
+  chat:[{t:"where’s Leo? he’s always late"},{me:1,t:"{speak of the devil}… here he comes 😂"},{t:"😂😂"}],
+  fr:"Quand on parle du loup ! La personne dont on parle arrive justement.",
+  fam:"« Quand on parle du loup… »", std:"here’s the person we were talking about",
+  origin:"Version courte d’un vieux proverbe anglais : « Speak of the devil and he shall appear ». Les Anglais ont le diable, les Français le loup !"
+},
+{
+  id:"sayless", type:"slang", expr:"say less", lang:"en-US", region:"🇺🇸 Née aux États-Unis · comprise partout",
+  contact:"Noah", avatar:"🐯",
+  chat:[{t:"free pizza in the hall after class 🍕"},{me:1,t:"{say less} 🏃"},{t:"😂 see u there"}],
+  fr:"Pas besoin d’en dire plus, je suis partant !",
+  fam:"« Dis pas plus », « j’arrive ! »", std:"I understand, I’m in",
+  origin:"Issue de l’argot afro-américain et du hip-hop, elle s’est répandue sur les réseaux vers 2017 : la proposition est si bonne qu’il n’y a rien à ajouter."
+},
+{
+  id:"bob", type:"courant", expr:"Bob’s your uncle", lang:"en-GB", region:"🇬🇧 Très britannique · comprise partout",
+  illus:{emos:["🥚","+","🍳","=","😋"], cap:"Crack the eggs, cook for two minutes and {Bob’s your uncle}: breakfast is ready!"},
+  fr:"Et voilà, le tour est joué ! C’est aussi simple que ça.",
+  fam:"« Et le tour est joué ! »", std:"and that’s it",
+  origin:"Selon une théorie populaire, elle viendrait du Premier ministre Robert (« Bob ») Cecil, qui aurait nommé son neveu à un poste important en 1887… facile quand Bob est ton oncle !"
+}
+];
+
+/* ============================================================
+   MOTEUR
+   ============================================================ */
+const $ = s => document.querySelector(s);
+const app = $("#app");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt = s => esc(s).replace(/\{(.+?)\}/g, "<mark>$1</mark>");
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const dkey = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const parseKey = k => { const [y,m,d] = k.split("-").map(Number); return new Date(y, m-1, d); };
+const gap = (a, b) => Math.round((parseKey(b) - parseKey(a)) / 864e5);
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const isOp = e => /^[+=→≠]$/.test(e);
+
+const today = new Date(); today.setHours(0,0,0,0);
+const baseIdx = () => { const n = Math.round((today - START) / 864e5); return ((n % DATA.length) + DATA.length) % DATA.length; };
+let offset = 0, run = 0;
+const idx = () => (baseIdx() + offset) % DATA.length;
+const item = () => DATA[idx()];
+const byId = id => DATA.find(x => x.id === id);
+const example = it => it.illus ? it.illus.cap : (it.chat.find(m => m.t.includes("{")) || {t:it.expr}).t;
+const typeTag = it => it.type === "slang" ? "Slang" : "Langue courante";
+
+const WOW = ["No cap, t’as tout gratté 🔥", "Révélé ! ✨", "Et voilà le secret 🤫", "Mystère résolu 🕵️"];
+
+function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){ return {}; } }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e){} }
+let st = Object.assign({streak:0, last:null, seen:[]}, load());   // seen : [{id, d:"AAAA-MM-JJ"}]
+
+function buzz(p){ try { navigator.vibrate && navigator.vibrate(p); } catch(e){} }
+
+function speak(text, lang){
+  if (!("speechSynthesis" in window)) return;
+  const t = text.replace(/[{}]/g,"").replace(/\p{Extended_Pictographic}/gu,"").replace(/[️‍]/g,"").trim();
+  const u = new SpeechSynthesisUtterance(t);
+  u.lang = lang || "en-US"; u.rate = .92;
+  const v = speechSynthesis.getVoices().find(v => v.lang === u.lang);
+  if (v) u.voice = v;
+  speechSynthesis.cancel(); speechSynthesis.speak(u);
+}
+
+function confetti(){
+  if (reduced) return;
+  const colors = ["#FF3B30","#FF9500","#FFD60A","#34C759","#0A84FF","#BF5AF2","#FF6482"];
+  for (let i = 0; i < 70; i++){
+    const c = document.createElement("div");
+    c.className = "cf";
+    c.style.left = Math.random()*100 + "vw";
+    c.style.background = pick(colors);
+    c.style.setProperty("--x", (Math.random()*160 - 80) + "px");
+    c.style.setProperty("--r", (360 + Math.random()*720) + "deg");
+    c.style.setProperty("--d", (1.6 + Math.random()*1.2) + "s");
+    c.style.setProperty("--w", (Math.random()*.3) + "s");
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 3400);
+  }
+}
+
+function header(){
+  $("#date").textContent = today.toLocaleDateString("fr-FR", {weekday:"long", day:"numeric", month:"long"});
+  $("#streak").textContent = "🔥 " + st.streak;
+  $("#nbc").textContent = st.seen.length;
+  if (PREVIEW) $("#pv-l").textContent = `Aperçu · ${idx()+1}/${DATA.length}`;
+}
+function setProg(n){ [...$("#progress").children].forEach((s,i) => s.classList.toggle("on", i < n)); }
+function toTop(){ window.scrollTo({top:0, behavior: reduced ? "auto" : "smooth"}); }
+function showBtn(b){ b.classList.remove("hide"); b.classList.add("fade");
+  setTimeout(() => b.scrollIntoView({behavior: reduced ? "auto" : "smooth", block:"end"}), 60); }
+
+/* Blocs partagés : contexte figé (carnet) et fiches d'information */
+function staticContext(it){
+  if (it.illus){
+    return `<div class="scene static"><div class="emos">${it.illus.emos.map(e => `<span class="${isOp(e) ? "op" : "em"}">${e}</span>`).join("")}</div>
+      <div class="cap">${fmt(it.illus.cap)}</div></div>`;
+  }
+  return `<div class="card"><div class="chat-head"><div class="avatar">${it.avatar}</div><div class="cname">${esc(it.contact)}</div></div>
+    <div class="msgs static">${it.chat.map(m => `<div class="b ${m.me ? "me" : "them"}">${fmt(m.t)}</div>`).join("")}</div></div>`;
+}
+function infoCards(it){
+  const lights = it.type === "slang"
+    ? `<div class="light"><div class="dot" style="background:var(--green)"></div><div><b>Entre amis</b><span>Fonce, c’est fait pour ça.</span></div></div>
+       <div class="light"><div class="dot" style="background:var(--orange)"></div><div><b>En cours d’anglais</b><span>À petite dose, pour faire sourire ton prof 😉</span></div></div>
+       <div class="light"><div class="dot" style="background:var(--red)"></div><div><b>Copie, oral d’exam, entretien</b><span>Jamais ! Dis plutôt : « ${esc(it.std)} »</span></div></div>`
+    : `<div class="light"><div class="dot" style="background:var(--green)"></div><div><b>Entre amis</b><span>Parfait, c’est naturel.</span></div></div>
+       <div class="light"><div class="dot" style="background:var(--green)"></div><div><b>En cours d’anglais</b><span>Bienvenue, ça enrichit ton oral !</span></div></div>
+       <div class="light"><div class="dot" style="background:var(--orange)"></div><div><b>Copie, oral d’exam</b><span>Un vrai plus si elle est bien placée… une seule à la fois !</span></div></div>`;
+  return `<div class="card">
+      <div class="row"><div class="lbl">En anglais neutre</div><div class="val"><i>${esc(it.std)}</i></div></div>
+      ${it.origin ? `<div class="row"><div class="lbl">D’où ça vient ?</div><div class="val">${esc(it.origin)}</div></div>` : ""}
+      ${it.ref ? `<div class="row"><div class="lbl">🎬 À l’écran</div><div class="val">${esc(it.ref)}</div></div>` : ""}
+    </div>
+    <div class="card"><div class="ctitle">Où le dire ?</div>${lights}</div>`;
+}
+
+/* ÉTAPE 1 — l'expression */
+function step1(){
+  run++; const it = item();
+  setProg(1); header(); toTop();
+  app.innerHTML = `<div class="kicker">Étape 1 · L’expression</div>
+    <div class="hero ${it.type}">
+      <div class="tag">${typeTag(it)}</div>
+      <div class="ex">${esc(it.expr)}</div>
+      <div class="reg">${esc(it.region)}</div>
+      <div class="say"><button class="pill" id="s1">🔊 Écouter</button></div>
+    </div>
+    <div class="card fade"><div class="tease"><div class="e">🤔</div>
+      <p><b>Tu sais ce que ça veut dire ?</b><br>Observe la situation, fais ta propre hypothèse… puis gratte la carte pour découvrir la réponse.</p></div></div>
+    <button class="btn" id="go">Voir la situation →</button>`;
+  $("#s1").onclick = () => speak(it.expr, it.lang);
+  $("#go").onclick = step2;
+}
+
+/* ÉTAPE 2 — en situation (conversation OU illustration) */
+async function step2(){
+  const my = ++run, it = item();
+  setProg(2); header(); toTop();
+  const isChat = !it.illus;
+  app.innerHTML = `<div class="kicker">Étape 2 · ${isChat ? "En situation" : "En image"}</div>
+    ${isChat
+      ? `<div class="card"><div class="chat-head"><div class="avatar">${it.avatar}</div><div class="cname">${esc(it.contact)}</div></div><div class="msgs" id="msgs"></div></div>`
+      : `<div class="scene"><div class="emos" id="emos"></div><div class="cap hide" id="cap">${fmt(it.illus.cap)}</div></div>`}
+    <div class="say hide" id="sayrow" style="margin:0 0 12px"><button class="pill dark" id="s2">🔊 Écouter la phrase</button></div>
+    <button class="btn hide" id="go">Gratter la réponse 🪙</button>`;
+  $("#s2").onclick = () => speak(example(it), it.lang);
+  $("#go").onclick = step3;
+
+  if (isChat){
+    const box = $("#msgs");
+    for (const m of it.chat){
+      if (my !== run) return;
+      if (m.me){ await sleep(650); }
+      else {
+        const t = document.createElement("div");
+        t.className = "b them typing"; t.innerHTML = "<i></i><i></i><i></i>";
+        box.appendChild(t); await sleep(950);
+        if (my !== run) return;
+        t.remove();
+      }
+      const b = document.createElement("div");
+      b.className = "b " + (m.me ? "me" : "them");
+      b.innerHTML = fmt(m.t);
+      box.appendChild(b);
+      await sleep(300);
+    }
+  } else {
+    const box = $("#emos");
+    for (const e of it.illus.emos){
+      if (my !== run) return;
+      const s = document.createElement("span");
+      s.className = isOp(e) ? "op" : "em";
+      s.textContent = e;
+      box.appendChild(s);
+      await sleep(isOp(e) ? 220 : 520);
+    }
+    if (my !== run) return;
+    $("#cap").classList.remove("hide");
+  }
+  if (my !== run) return;
+  await sleep(450);
+  $("#sayrow").classList.remove("hide"); $("#sayrow").classList.add("fade");
+  showBtn($("#go"));
+}
+
+/* ÉTAPE 3 — la carte à gratter */
+function step3(){
+  run++; const it = item();
+  setProg(3); header(); toTop();
+  app.innerHTML = `<div class="kicker">Étape 3 · Gratte la réponse</div>
+    <p class="hint" id="hint">Gratte avec ton doigt 👆</p>
+    <div class="scratch" id="scr">
+      <div class="answer">
+        <div class="lbl"><span class="hl">${esc(it.expr)}</span> veut dire…</div>
+        <div class="mean">${esc(it.fr)}</div>
+        <div class="fam">En français : <b>${esc(it.fam)}</b></div>
+      </div>
+      <canvas class="foil" id="foil" aria-label="Carte à gratter"></canvas>
+    </div>
+    <button class="skip" id="skip">Tout révéler d’un coup</button>
+    <div id="more" class="hide">${infoCards(it)}<button class="btn" id="end">Terminer ✓</button></div>`;
+  const reveal = scratchCard($("#foil"), $("#scr"), () => {
+    $("#hint").textContent = pick(WOW);
+    $("#skip").classList.add("hide");
+    confetti(); buzz(30);
+    const more = $("#more");
+    more.classList.remove("hide"); more.classList.add("fade");
+  });
+  $("#skip").onclick = reveal;
+  $("#end").onclick = () => { finish(); done(false); };
+}
+
+/* Moteur de la carte à gratter */
+function scratchCard(cv, box, onDone){
+  const dpr = Math.max(1, window.devicePixelRatio || 1);
+  const r = box.getBoundingClientRect();
+  cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+  const ctx = cv.getContext("2d");
+  const W = cv.width, H = cv.height;
+
+  const g = ctx.createLinearGradient(0, 0, W, H);
+  g.addColorStop(0, "#B8B8BE"); g.addColorStop(.35, "#E9E9EE"); g.addColorStop(.55, "#C4C4CA");
+  g.addColorStop(.8, "#EDEDF1"); g.addColorStop(1, "#AFAFB5");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  for (let i = 0; i < 260; i++){
+    ctx.fillStyle = `rgba(255,255,255,${Math.random()*.7})`;
+    ctx.beginPath(); ctx.arc(Math.random()*W, Math.random()*H, Math.random()*1.6*dpr, 0, 7); ctx.fill();
+  }
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.font = `${44*dpr}px -apple-system, system-ui, sans-serif`;
+  ctx.fillText("🪙", W/2, H/2 - 26*dpr);
+  ctx.fillStyle = "rgba(60,60,67,.75)";
+  ctx.font = `800 ${20*dpr}px -apple-system, system-ui, sans-serif`;
+  ctx.fillText("GRATTE ICI", W/2, H/2 + 20*dpr);
+  ctx.font = `600 ${13*dpr}px -apple-system, system-ui, sans-serif`;
+  ctx.fillStyle = "rgba(60,60,67,.55)";
+  ctx.fillText("la réponse se cache dessous", W/2, H/2 + 44*dpr);
+
+  ctx.globalCompositeOperation = "destination-out";
+  ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.lineWidth = 46 * dpr;
+
+  let down = false, last = null, moves = 0, finished = false;
+  const pos = e => { const b = cv.getBoundingClientRect(); return [(e.clientX - b.left) * dpr, (e.clientY - b.top) * dpr]; };
+  function cleared(){
+    const d = ctx.getImageData(0, 0, W, H).data; let n = 0, t = 0;
+    for (let i = 3; i < d.length; i += 4 * 24){ t++; if (d[i] === 0) n++; }
+    return n / t;
+  }
+  function reveal(){
+    if (finished) return; finished = true;
+    cv.style.opacity = "0"; cv.style.pointerEvents = "none";
+    setTimeout(() => cv.remove(), 650);
+    onDone();
+  }
+  cv.addEventListener("pointerdown", e => {
+    down = true; last = pos(e); cv.setPointerCapture(e.pointerId);
+    ctx.beginPath(); ctx.arc(last[0], last[1], 23*dpr, 0, 7); ctx.fill();
+  });
+  cv.addEventListener("pointermove", e => {
+    if (!down || finished) return;
+    const p = pos(e);
+    ctx.beginPath(); ctx.moveTo(last[0], last[1]); ctx.lineTo(p[0], p[1]); ctx.stroke();
+    last = p;
+    if (++moves % 3 === 0) buzz(4);
+    if (moves % 8 === 0 && cleared() > .5) reveal();
+  });
+  const up = () => { down = false; if (!finished && cleared() > .5) reveal(); };
+  cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
+  return reveal;
+}
+
+function finish(){
+  const t = dkey(today);
+  if (offset === 0 && st.last !== t){             // les aperçus d'autres jours ne comptent pas dans la série
+    const g = st.last ? gap(st.last, t) : 99;
+    const monday = today.getDay() === 1;          // le week-end ne casse pas la série
+    st.streak = (g === 1 || (monday && g <= 3)) ? st.streak + 1 : 1;
+    st.last = t;
+  }
+  const id = item().id;
+  if (!st.seen.some(s => s.id === id)) st.seen.push({id, d:t});
+  save();
+}
+
+function rank(s){
+  const tiers = [[0,"🐣","Rookie"],[3,"😎","Lowkey fluent"],[7,"🎬","Main character"],[15,"🏆","Slang legend"]];
+  let i = 0; tiers.forEach((t,k) => { if (s >= t[0]) i = k; });
+  const cur = tiers[i], nx = tiers[i+1];
+  return {ic:cur[1], name:cur[2], next:nx, pct: nx ? Math.round((s - cur[0]) / (nx[0] - cur[0]) * 100) : 100};
+}
+
+/* FIN — série */
+function done(already){
+  run++; const it = item(), r = rank(st.streak);
+  setProg(3); header(); toTop();
+  app.innerHTML = `<div class="card done fade">
+      <div class="big">${already ? "✅" : "🎉"}</div>
+      <div class="q" style="margin-bottom:6px">${already ? "Déjà découverte aujourd’hui" : "Expression débloquée !"}</div>
+      <p class="sub"><b>${esc(it.expr)}</b> ${already ? "est l’expression du jour." : "rejoint ton carnet."} Reviens demain pour la suivante 👋</p>
+      <div class="stats">
+        <div><div class="n">🔥 ${st.streak}</div><div class="l">jour${st.streak > 1 ? "s" : ""} d’affilée</div></div>
+        <div><div class="n">${r.ic}</div><div class="l">${r.name}</div></div>
+        <div><div class="n">${st.seen.length}</div><div class="l">expression${st.seen.length > 1 ? "s" : ""}</div></div>
+      </div>
+      ${r.next ? `<div class="nextp"><div class="meter"><i style="width:${r.pct}%"></i></div>
+        <div class="l">Encore ${r.next[0] - st.streak} jour${r.next[0] - st.streak > 1 ? "s" : ""} pour devenir <b>${r.next[2]} ${r.next[1]}</b></div></div>` : ""}
+    </div>
+    <button class="btn" id="carnet">📒 Ouvrir mon carnet</button>
+    <button class="btn ghost" id="again">Revoir l’expression du jour</button>`;
+  $("#carnet").onclick = openCarnet;
+  $("#again").onclick = step1;
+}
+
+/* ============================================================
+   CARNET — expressions des jours passés déjà découvertes
+   ============================================================ */
+let sheetEl = null, query = "";
+function openCarnet(){
+  if (sheetEl) return;
+  query = "";
+  sheetEl = document.createElement("div");
+  sheetEl.className = "sheet-bg";
+  sheetEl.innerHTML = `<div class="sheet" role="dialog" aria-label="Mon carnet"><div class="grab"></div>
+    <div class="nav"><button class="l" id="sh-l"></button><div class="t" id="sh-t"></div><button class="r" id="sh-r">OK</button></div>
+    <div class="sbody" id="sh-b"></div></div>`;
+  document.body.appendChild(sheetEl);
+  document.body.classList.add("lock");
+  sheetEl.addEventListener("click", e => { if (e.target === sheetEl) closeCarnet(); });
+  $("#sh-r").onclick = closeCarnet;
+  showList();
+  requestAnimationFrame(() => requestAnimationFrame(() => sheetEl.classList.add("open")));
+}
+function closeCarnet(){
+  if (!sheetEl) return;
+  const el = sheetEl; sheetEl = null;
+  el.classList.remove("open");
+  document.body.classList.remove("lock");
+  speechSynthesis && speechSynthesis.cancel && speechSynthesis.cancel();
+  setTimeout(() => el.remove(), reduced ? 0 : 400);
+}
+function shortDate(k){ return k ? parseKey(k).toLocaleDateString("fr-FR", {day:"numeric", month:"short"}) : ""; }
+
+function showList(){
+  const l = $("#sh-l"); l.textContent = ""; l.onclick = null;
+  $("#sh-t").textContent = "Mon carnet";
+  const body = $("#sh-b");
+  const entries = st.seen.slice().reverse().map(s => ({...s, it:byId(s.id)})).filter(s => s.it);
+  if (!entries.length){
+    body.innerHTML = `<div class="emptyc"><div>📒</div>Ton carnet est encore vide.<br>Chaque expression découverte viendra s’y ranger.</div>`;
+    return;
+  }
+  body.innerHTML = `<div class="search"><span>🔍</span><input id="sq" type="search" placeholder="Rechercher" autocomplete="off" value="${esc(query)}"></div>
+    <div class="count" id="cnt"></div><div class="list" id="lst"></div>`;
+  const render = () => {
+    const q = query.trim().toLowerCase();
+    const rows = entries.filter(s => !q || (s.it.expr + " " + s.it.fr + " " + s.it.fam).toLowerCase().includes(q));
+    $("#cnt").textContent = q ? `${rows.length} résultat${rows.length > 1 ? "s" : ""}` : `${entries.length} expression${entries.length > 1 ? "s" : ""} découverte${entries.length > 1 ? "s" : ""}`;
+    $("#lst").innerHTML = rows.length ? rows.map(s => `<div class="li" data-id="${s.it.id}">
+        <div class="tx"><div class="e">${esc(s.it.expr)}<span class="badge">${s.it.type === "slang" ? "Slang" : "Courant"}</span></div>
+        <div class="m">${esc(s.it.fr)}</div></div>
+        <div class="d">${shortDate(s.d)}</div><div class="ch">›</div></div>`).join("")
+      : `<div class="li" style="cursor:default"><div class="tx"><div class="m">Aucune expression ne correspond.</div></div></div>`;
+    $("#lst").querySelectorAll(".li[data-id]").forEach(r => r.onclick = () => showDetail(r.dataset.id));
+  };
+  $("#sq").oninput = e => { query = e.target.value; render(); };
+  render();
+  body.scrollTop = 0;
+}
+
+function showDetail(id){
+  const it = byId(id), s = st.seen.find(x => x.id === id);
+  const l = $("#sh-l"); l.textContent = "‹ Carnet"; l.onclick = showList;
+  $("#sh-t").textContent = it.expr;
+  const body = $("#sh-b");
+  body.innerHTML = `<div class="hero mini ${it.type}">
+      <div class="tag">${typeTag(it)}${s && s.d ? " · découverte le " + shortDate(s.d) : ""}</div>
+      <div class="ex">${esc(it.expr)}</div>
+      <div class="say"><button class="pill" id="d1">🔊 Écouter</button><button class="pill" id="d2">🔊 En contexte</button></div>
+    </div>
+    ${staticContext(it)}
+    <div class="card">
+      <div class="row"><div class="lbl">Ça veut dire</div><div class="val big">${esc(it.fr)}</div></div>
+      <div class="row"><div class="lbl">En français</div><div class="val">${esc(it.fam)}</div></div>
+    </div>
+    ${infoCards(it)}`;
+  $("#d1").onclick = () => speak(it.expr, it.lang);
+  $("#d2").onclick = () => speak(example(it), it.lang);
+  body.scrollTop = 0;
+}
+
+$("#nb").onclick = openCarnet;
+
+/* Barre d'aperçu enseignant */
+if (PREVIEW){
+  $("#preview").classList.remove("hide");
+  $("#pv-prev").onclick = () => { offset = (offset - 1 + DATA.length) % DATA.length; step1(); };
+  $("#pv-next").onclick = () => { offset = (offset + 1) % DATA.length; step1(); };
+  $("#pv-reset").onclick = () => { st = {streak:0, last:null, seen:[]}; save(); offset = 0; step1(); };
+}
+if ("speechSynthesis" in window) speechSynthesis.getVoices();
+
+/* Démarrage */
+if (!PREVIEW && st.last === dkey(today)) { header(); done(true); } else step1();
+</script>
+
+<script src="assets/app-nav.js?v=20261129"></script>
+</body>
+</html>
